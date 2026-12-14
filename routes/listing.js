@@ -20,6 +20,9 @@ router.route("/")
 //New Route
 router.get("/new", isLoggedIn, listingController.renderNewForm );
 
+//Search route
+router.get("/search", isLoggedIn, wrapAsync(listingController.search));
+
 router.route("/:id")
     .get( 
     wrapAsync(listingController.showListing))
